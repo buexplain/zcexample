@@ -1,0 +1,98 @@
+:root {
+    --bg: #0f1420;
+    --panel: #1a2233;
+    --border: #2b3650;
+    --text: #dce3f0;
+    --muted: #8fa1bd;
+    --accent: #4da3ff;
+    --green: #3ddc97;
+    --red: #ff6b6b;
+    --yellow: #ffd166;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    padding: 24px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Segoe UI", "Microsoft YaHei", system-ui, sans-serif;
+    line-height: 1.6;
+}
+
+header h1 { margin: 0 0 4px; font-size: 26px; }
+header p { margin: 0 0 20px; color: var(--muted); }
+
+main {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+@media (max-width: 900px) {
+    main { grid-template-columns: 1fr; }
+}
+
+.panel {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+}
+
+.panel h2 { margin: 0 0 12px; font-size: 17px; color: var(--accent); }
+
+button {
+    background: var(--accent);
+    color: #0b1220;
+    border: 0;
+    border-radius: 6px;
+    padding: 6px 12px;
+    margin: 2px 4px 2px 0;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+button:hover { filter: brightness(1.15); }
+
+input[type="text"] {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--text);
+    border-radius: 6px;
+    padding: 6px 10px;
+    font-size: 13px;
+    width: 70%;
+}
+
+.output {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 10px;
+    margin: 10px 0 0;
+    font-size: 12px;
+    max-height: 240px;
+    overflow: auto;
+    white-space: pre-wrap;
+    word-break: break-all;
+    color: #b8c7e0;
+}
+
+.badge { padding: 1px 8px; border-radius: 10px; font-size: 12px; background: var(--border); }
+.badge.open { background: var(--green); color: #06231a; }
+.badge.closed { background: var(--red); color: #2b0707; }
+
+.hint { color: var(--muted); font-size: 13px; }
+.hint a { color: var(--yellow); }
+code { color: var(--yellow); background: var(--bg); padding: 1px 5px; border-radius: 4px; }
+
+footer {
+    margin-top: 20px;
+    color: var(--muted);
+    font-size: 13px;
+    text-align: center;
+}
+
+footer a { color: var(--accent); }

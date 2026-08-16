@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>zckg 框架能力演示仪表盘</title>
+    <link rel="stylesheet" href="/assets/app.css">
+</head>
+<body>
+<header>
+    <h1>zckg 框架能力演示仪表盘</h1>
+    <p>API 接口 · Server-Sent Events · WebSocket · HTTP/2 服务端推送</p>
+</header>
+<main>
+    <section id="panel-api" class="panel">
+        <h2>1. API 接口（users CRUD + 参数绑定与校验）</h2>
+        <div class="api-actions">
+            <button id="btn-list">列表 GET /users</button>
+            <button id="btn-create">创建 POST /users（随机姓名）</button>
+            <button id="btn-create-invalid">创建失败（空姓名，演示 400 校验）</button>
+            <button id="btn-doc">接口文档 GET /doc</button>
+        </div>
+        <div class="api-actions">
+            <input type="file" id="upload-input">
+            <button id="btn-upload">上传 POST /upload（multipart 绑定 + 校验）</button>
+        </div>
+        <pre id="api-output" class="output">点击按钮调用 API，响应展示在这里…</pre>
+    </section>
+
+    <section id="panel-sse" class="panel">
+        <h2>2. Server-Sent Events（/sse 服务器事件流）</h2>
+        <div class="sse-status">
+            连接状态：<span id="sse-state" class="badge">connecting</span>
+            已接收 <span id="sse-count">0</span> 条事件
+        </div>
+        <pre id="sse-output" class="output">等待服务器事件…</pre>
+    </section>
+
+    <section id="panel-ws" class="panel">
+        <h2>3. WebSocket（/ws 聊天室：回显 + 服务器广播）</h2>
+        <div class="ws-status">
+            连接状态：<span id="ws-state" class="badge">connecting</span>
+            在线客户端：<span id="ws-clients">-</span>
+        </div>
+        <div class="ws-actions">
+            <input id="ws-input" type="text" placeholder="输入消息后回车发送" autocomplete="off">
+            <button id="ws-send">发送</button>
+        </div>
+        <pre id="ws-output" class="output">等待 WebSocket 消息…</pre>
+    </section>
+
+    <section id="panel-push" class="panel">
+        <h2>4. HTTP/2 服务端推送（首页资源由服务器主动推送）</h2>
+        <p class="hint">
+            通过 <a href="https://127.0.0.1:8443/" id="tls-link">https://127.0.0.1:8443/</a>（HTTP/2，需信任自签证书）访问时，
+            服务器会先推送本页依赖的 <code>/assets/app.css</code> 与 <code>/assets/app.js</code> 再返回 HTML；
+            通过明文 8080 访问时自动降级为浏览器正常拉取。观察服务端启动日志中的 <code>http2 pushed</code> 记录。
+        </p>
+        <p class="hint">
+            注意：Chrome 106+ 等现代浏览器已移除对 HTTP/2 服务端推送的支持，
+            建议用 <code>nghttp -nv https://127.0.0.1:8443/</code> 观察 PUSH_PROMISE 帧，
+            或运行 <code>go run . push:client</code> 查看服务器推送的资源列表。
+        </p>
+        <pre id="push-output" class="output">本页资源加载耗时（performance API）：</pre>
+    </section>
+</main>
+<footer>由 <a href="https://github.com/buexplain/zckg" target="_blank">github.com/buexplain/zckg</a> 框架驱动 · 示例项目 zcexample</footer>
+<script src="/assets/app.js"></script>
+</body>
+</html>
