@@ -115,7 +115,6 @@ go run . push:client                            # 帧级客户端：打印服务
 │   └── ws/                    # WebSocket 连接中心（注册/广播/关闭）
 ├── web/                       # go:embed 嵌入的仪表盘前端
 ├── .env.example               # 环境变量示例
-└── docs/实施计划.md            # 本项目实施计划
 ```
 
 ## 模型生成
