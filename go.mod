@@ -3,7 +3,7 @@ module github.com/buexplain/zcexample
 go 1.25.11
 
 require (
-	github.com/buexplain/zckg v0.0.0-20260816094422-69a6e50344f0
+	github.com/buexplain/zckg v1.0.1-0.20260830051342-dc22a65a77db
 	github.com/go-sql-driver/mysql v1.10.0
 	github.com/gorilla/websocket v1.5.3
 	github.com/lib/pq v1.12.3

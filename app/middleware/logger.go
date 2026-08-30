@@ -10,7 +10,7 @@ import (
 )
 
 // Logger 中间件，用于记录请求参数和响应结果
-func Logger(ctx context.Context, _ http.ResponseWriter, r *http.Request, next zchttp.NextFunc) error {
+func Logger(ctx context.Context, w http.ResponseWriter, r *http.Request, next zchttp.NextFunc) error {
 	req, err := zchttp.BoundReqFromContext[any](ctx)
 	if err != nil {
 		return err
@@ -20,7 +20,7 @@ func Logger(ctx context.Context, _ http.ResponseWriter, r *http.Request, next zc
 		return err
 	}
 	var resData = "{}"
-	err = next()
+	err = next(w, r)
 	if err == nil {
 		if res, err := zchttp.BoundResFromContext[any](ctx); err == nil {
 			if data, err := json.Marshal(res); err == nil {
