@@ -1,7 +1,7 @@
 filippo.io/edwards25519 v1.2.0 h1:crnVqOiS4jqYleHd9vaKZ+HKtHfllngJIiOpNpoJsjo=
 filippo.io/edwards25519 v1.2.0/go.mod h1:xzAOLCNug/yB62zG1bQ8uziwrIqIuxhctzJT18Q77mc=
-github.com/buexplain/zckg v1.1.0 h1:vJzusfDaJM0+aPGm6KCHhkUnU2dsRnn+JbCKNiMcSBU=
-github.com/buexplain/zckg v1.1.0/go.mod h1:wlc0hlNVwnxvhS88EgG7MLwZIvp+w7ls8EiPegmeCHU=
+github.com/buexplain/zckg v1.3.0 h1:gQriWe/QbT2fooxXwNCsXl6K0DvuRgI4yVET94QwGs4=
+github.com/buexplain/zckg v1.3.0/go.mod h1:wlc0hlNVwnxvhS88EgG7MLwZIvp+w7ls8EiPegmeCHU=
 github.com/davecgh/go-spew v1.1.1 h1:vj9j/u1bqnvCEfJOwUhtlOARqs3+rkHYY13jYWTU97c=
 github.com/davecgh/go-spew v1.1.1/go.mod h1:J7Y8YcW2NihsgmVo/mv3lAwl/skON4iLHjSsI+c5H38=
 github.com/dustin/go-humanize v1.0.1 h1:GzkhY7T5VNhEkwH0PVJgjz+fX1rhBrR7pRT3mDkpeCY=

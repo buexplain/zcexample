@@ -53,7 +53,7 @@ func Init(ctx context.Context) error {
 		if err != nil {
 			return fmt.Errorf("构建数据库连接池 %q 失败: %w", name, err)
 		}
-		d, err := zcdb.NewDBDao(pool, dbConfig.Dialect, nil, "db")
+		d, err := zcdb.NewDBDao(pool, dbConfig.Dialect, nil, "db", "")
 		if err != nil {
 			_ = pool.Close()
 			return fmt.Errorf("构建数据库访问对象 %q 失败: %w", name, err)

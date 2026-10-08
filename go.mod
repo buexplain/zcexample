@@ -3,7 +3,7 @@ module github.com/buexplain/zcexample
 go 1.25.11
 
 require (
-	github.com/buexplain/zckg v1.1.0
+	github.com/buexplain/zckg v1.3.0
 	github.com/go-sql-driver/mysql v1.10.0
 	github.com/gorilla/websocket v1.5.3
 	github.com/lib/pq v1.12.3
@@ -25,3 +25,5 @@ require (
 	modernc.org/mathutil v1.7.1 // indirect
 	modernc.org/memory v1.11.0 // indirect
 )
+
+//replace github.com/buexplain/zckg => ../zckg

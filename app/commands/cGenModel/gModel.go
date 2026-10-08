@@ -111,7 +111,7 @@ var Model = &cli.Command{
 		}(dbPool)
 
 		// 2. 构建 DBDao
-		dao, err := zcdb.NewDBDao(dbPool, dbConfig.Dialect, nil, "db")
+		dao, err := zcdb.NewDBDao(dbPool, dbConfig.Dialect, nil, "db", "")
 		if err != nil {
 			return fmt.Errorf("构建数据库访问对象失败: %w", err)
 		}
@@ -243,10 +243,22 @@ func generateTableModel(ctx context.Context, inspector zcdb.SchemaInspector, t z
 	}
 	modelColumns := make([]*zcmodel.Column, 0, len(columns))
 	for _, c := range columns {
+		nullable := c.Nullable
 		modelColumns = append(modelColumns, &zcmodel.Column{
-			Name:    c.Name,
-			Type:    c.Type,
-			Comment: c.Comment,
+			Name:     c.Name,
+			Type:     c.Type,
+			Comment:  c.Comment,
+			Nullable: &nullable, Default: c.Default, PrimaryKey: c.PrimaryKey, Extra: c.Extra,
+		})
+	}
+	indexes, err := inspector.Indexes(ctx, t.Name)
+	if err != nil {
+		return fmt.Errorf("读取表 %q 的索引信息失败: %w", t.Name, err)
+	}
+	modelIndexes := make([]zcmodel.IndexInfo, 0, len(indexes))
+	for _, idx := range indexes {
+		modelIndexes = append(modelIndexes, zcmodel.IndexInfo{
+			Name: idx.Name, Columns: idx.Columns, Unique: idx.Unique, Primary: idx.Primary,
 		})
 	}
 	if err := zcmodel.Generate(zcmodel.Input{
@@ -258,6 +270,7 @@ func generateTableModel(ctx context.Context, inspector zcdb.SchemaInspector, t z
 		ColumnTagName:    "db",
 		JsonTagValueCase: zcmodel.NameCaseLowerCamel,
 		Columns:          modelColumns,
+		Indexes:          modelIndexes,
 	}); err != nil {
 		return fmt.Errorf("生成表 %q 的模型失败: %w", t.Name, err)
 	}
