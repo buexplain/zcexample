@@ -81,6 +81,17 @@ document.getElementById("btn-upload").addEventListener("click", async () => {
     }
 });
 
+// 路由形态：可选参数 {name?}（留空走 default）与通配尾段 {path...}（捕获任意深度子路径）
+document.getElementById("btn-greet").addEventListener("click", () => {
+    const name = document.getElementById("greet-name").value.trim();
+    callApi("/greet" + (name ? "/" + encodeURIComponent(name) : ""));
+});
+
+document.getElementById("btn-proxy").addEventListener("click", () => {
+    const path = document.getElementById("proxy-path").value.trim().replace(/^\/+/, "");
+    callApi("/proxy" + (path ? "/" + path : ""));
+});
+
 // ============ 2. SSE 演示 ============
 const sseOutput = document.getElementById("sse-output");
 const sseState = document.getElementById("sse-state");

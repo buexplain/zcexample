@@ -13,7 +13,7 @@
 </header>
 <main>
     <section id="panel-api" class="panel">
-        <h2>1. API 接口（users CRUD + 参数绑定与校验）</h2>
+        <h2>1. API 接口（users CRUD + 参数绑定与校验 + 路由形态）</h2>
         <div class="api-actions">
             <button id="btn-list">列表 GET /users</button>
             <button id="btn-create">创建 POST /users（随机姓名）</button>
@@ -23,6 +23,14 @@
         <div class="api-actions">
             <input type="file" id="upload-input">
             <button id="btn-upload">上传 POST /upload（multipart 绑定 + 校验）</button>
+        </div>
+        <div class="api-actions">
+            <input type="text" id="greet-name" placeholder="可选路由参数 name（留空走 default）" autocomplete="off">
+            <button id="btn-greet">可选参数 GET /greet/{name?}</button>
+        </div>
+        <div class="api-actions">
+            <input type="text" id="proxy-path" placeholder="通配尾段 path，如 a/b/c.txt（留空为零段命中）" autocomplete="off">
+            <button id="btn-proxy">通配尾段 GET /proxy/{path...}</button>
         </div>
         <pre id="api-output" class="output">点击按钮调用 API，响应展示在这里…</pre>
     </section>
