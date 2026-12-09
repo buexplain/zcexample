@@ -45,7 +45,7 @@ func Init(ctx context.Context) error {
 				}
 			}
 		}
-		pool, err := zcdb.NewPool(zcdb.PoolConfig{
+		pool, err := zcdb.NewPool(ctx, zcdb.PoolConfig{
 			DriverName: dbConfig.Driver,
 			DSN:        dbConfig.GetMasterDSN(),
 			SlaveDSNs:  dbConfig.GetSlaveDSN(),

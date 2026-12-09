@@ -98,7 +98,7 @@ var Model = &cli.Command{
 		}
 
 		// 1. 使用 zcdb 包构建连接池
-		dbPool, err := zcdb.NewPool(zcdb.PoolConfig{
+		dbPool, err := zcdb.NewPool(ctx, zcdb.PoolConfig{
 			DriverName: dbConfig.Driver,
 			DSN:        dbConfig.GetMasterDSN(),
 			SlaveDSNs:  dbConfig.GetSlaveDSN(),
