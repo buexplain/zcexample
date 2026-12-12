@@ -15,12 +15,16 @@ import (
 
 // userItem 把 zcmodel 生成的 Entity 转换为对外展示结构。
 func userItem(u models.UsersEntity) api.UserItem {
+	createdAt := ""
+	if u.CreatedAt != nil {
+		createdAt = u.CreatedAt.Format(time.RFC3339)
+	}
 	return api.UserItem{
 		Id:        int64(u.ID),
 		Name:      u.Name,
 		Email:     u.Email,
 		Age:       u.Age,
-		CreatedAt: u.CreatedAt.Format(time.RFC3339),
+		CreatedAt: createdAt,
 	}
 }
 
