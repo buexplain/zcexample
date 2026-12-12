@@ -10,7 +10,7 @@
 | 数据库访问 | `app/dao/`、`app/controllers/user.go` | zcdb：连接池、Builder 查询构造器、方言 DDL、分页 |
 | 模型生成 | `go run . gen:model` | zcmodel：从表结构生成 Entity/DO 代码 |
 | API 接口 | `/users` CRUD、`/doc` | zchttp：路由、参数绑定与校验、中间件、统一响应、OpenAPI 生成 |
-| 路由形态 | `/assets/{file}`、`/greet/{name?}`、`/proxy/{path...}` | zchttp：静态段 > `{name}` 必选参数 > `{name...}` 通配尾段的三级匹配；`{name?}` 可选参数省略分支 |
+| 路由形态 | `/assets/{file}`、`/greet` + `/greet/{name}`、`/proxy/{path...}` | zchttp：静态段 > `{name}` 必选参数 > `{name...}` 通配尾段的三级匹配；可选参数通过注册短路径实现 |
 | Server-Sent Events | `/sse` | zchttp：`ResponseWriterFromContext` + `http.Flusher` 流式响应 |
 | WebSocket | `/ws` | zchttp：`ResponseWriterFromContext` + `http.Hijacker` 协议升级 |
 | HTTP/2 服务端推送 | `/`（仅 TLS 监听） | zchttp：`ResponseWriterFromContext` + `http.Pusher` |
@@ -63,17 +63,17 @@ curl -F "description=没有文件" http://127.0.0.1:8080/upload     # 400：文�
 
 文件上传演示 `*multipart.FileHeader` 结构体字段绑定（`api/upload.go`）：文件必传、10MB 大小上限、扩展名白名单均为结构体 `Validate()` 业务校验；上传内容落盘到 `runtime/uploads/` 并返回 SHA-256。注：请求体上限由引擎 `MaxBodyBytes` 控制（默认 32MB）。
 
-路由形态演示静态段与三类参数段的匹配（`routes/api.go`、`api/routing.go`；仪表盘「API 接口」面板提供对应输入框与按钮）：
+路由形态演示静态段、必选参数与通配尾段的匹配（`routes/api.go`、`api/routing.go`；仪表盘「API 接口」面板提供对应输入框与按钮）：
 
 ```bash
 curl http://127.0.0.1:8080/assets/app.css     # 必选参数 {file}：仅匹配单段
-curl http://127.0.0.1:8080/greet              # 可选参数 {name?} 省略：回退 default → Hello, guest
-curl http://127.0.0.1:8080/greet/张三         # 可选参数 {name?} 命中：Hello, 张三
+curl http://127.0.0.1:8080/greet              # 短路径省略 name：回退 default → Hello, guest
+curl http://127.0.0.1:8080/greet/张三         # 必选参数 {name} 命中：Hello, 张三
 curl http://127.0.0.1:8080/proxy/a/b/c.txt    # 通配尾段 {path...}：捕获 a/b/c.txt，segments=[a,b,c.txt]
 curl http://127.0.0.1:8080/proxy              # 通配尾段零段命中：path 为空
 ```
 
-`{name}` 必选参数只匹配单段（不跨 `/`）；`{name?}` 省略时保留结构体 `default` 值；`{name...}` 捕获剩余全部路径、允许含 `/` 且可零段命中（零段时保留零值）。`{name?}` 与 `{name...}` 必须位于路径末尾，参数名需与 `Req` 字段绑定名一致，否则注册时 panic。生成的 OpenAPI 中 `{name?}`/`{name...}` 统一输出为 `in: path, required: false`。
+`{name}` 必选参数只匹配单段（不跨 `/`）；需要默认值时同时注册短路径 `/greet`，由结构体 `default` 值兜底；`{name...}` 捕获剩余全部路径、允许含 `/` 且可零段命中（零段时保留零值）。`{name...}` 必须位于路径末尾，参数名需与 `Req` 字段绑定名一致，否则注册时 panic。生成的 OpenAPI 中 `{name...}` 输出为 `in: path, required: false`。
 
 ### 2. Server-Sent Events
 

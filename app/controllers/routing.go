@@ -7,7 +7,7 @@ import (
 	"github.com/buexplain/zcexample/api"
 )
 
-// Greet 可选路由参数：{name?} 未出现在请求路径中时不写入字段，保留模板 default 值 guest。
+// Greet 可选路由参数：短路径 /greet 不写入字段，保留模板 default 值 guest。
 func Greet(_ context.Context, req api.GreetReq) (api.GreetRes, error) {
 	return api.GreetRes{Message: "Hello, " + req.Name}, nil
 }

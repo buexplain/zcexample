@@ -23,8 +23,9 @@ func Api(router *zchttp.Router) {
 	users.DELETE("/{id}", controllers.UserDelete)
 	router.POST("/upload", controllers.Upload)
 
-	// 路由形态演示：可选参数 {name?} 与通配尾段 {path...}
-	router.GET("/greet/{name?}", controllers.Greet)
+	// 路由形态演示：可选参数（短路径 + 必选参数双注册）与通配尾段 {path...}
+	router.GET("/greet", controllers.Greet)
+	router.GET("/greet/{name}", controllers.Greet)
 	router.GET("/proxy/{path...}", controllers.Proxy)
 
 	// 实时能力：Server-Sent Events 与 WebSocket

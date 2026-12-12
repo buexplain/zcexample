@@ -2,9 +2,9 @@ package api
 
 import "github.com/buexplain/zckg/zchttp"
 
-// GreetReq 可选路由参数：{name?} 省略时回退到 default 值。
+// GreetReq 可选路由参数：短路径 /greet 省略参数时回退到 default 值。
 type GreetReq struct {
-	zchttp.OpenAPIMeta `tags:"路由形态" summary:"可选参数" description:"演示可选路由参数 {name?}：/greet 省略参数时回退到 default 值，/greet/张三 命中参数段"`
+	zchttp.OpenAPIMeta `tags:"路由形态" summary:"可选参数" description:"演示可选路由参数：/greet 省略参数时回退到 default 值，/greet/张三 命中参数段"`
 	Name               string `json:"name" default:"guest" description:"问候对象，路径中省略时使用默认值"`
 }
 
